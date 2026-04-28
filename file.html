@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body>
+<h2>JS Objects - 4 Ways</h2>
+<pre id="out"></pre>
+<script>
+let out = '';
+// 1. Object Literal
+const o1 = {name:'Alice', age:21};
+out += '1. Literal: ' + JSON.stringify(o1) + '\n';
+// 2. new Object()
+const o2 = new Object(); o2.name='Bob'; o2.age=22;
+out += '2. new Object(): ' + JSON.stringify(o2) + '\n';
+// 3. Constructor Function
+function Student(n,a){ this.name=n; this.age=a; }
+const o3 = new Student('Carol',20);
+out += '3. Constructor: ' + JSON.stringify(o3) + '\n';
+// 4. Object.create()
+const proto = {greet(){ return 'Hi, '+this.name; }};
+const o4 = Object.create(proto); o4.name='Dan'; o4.age=23;
+out += '4. Object.create(): ' + JSON.stringify(o4) + '\n';
+// Iterate using for...in
+out += '\nIterate o1 (for...in):\n';
+for(let k in o1) out += `  ${k} => ${o1[k]}\n`;
+document.getElementById('out').textContent = out;
+</script>
+</body></html>
